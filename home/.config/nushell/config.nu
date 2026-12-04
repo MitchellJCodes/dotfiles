@@ -9,42 +9,30 @@ source ~/.config/nushell/atuin.nu
 # Aliases
 alias cd = z
 alias cat = bat --plain --paging=never
-alias yeet = paru -Rns
 alias ff = fastfetch
 alias neofetch = fastfetch
-
 alias helix = hx
-
-alias nos = nh os switch ~/.config/nixos/
-alias nrs = sudo nixos-rebuild switch
-alias nix-list = sudo nix-env --list-generations --profile /nix/var/nix/profiles/system
-alias nix-gc = sudo nix-collect-garbage -d
-alias nix-edit = yazi ~/.config/nixos/
-
-alias ga = git add .
-alias gc = git commit
-alias gp = git push
-alias gs = git status
 alias lg = lazygit
 
-# Nix
-def nix-update [--dotfiles] {
-    if $dotfiles {
-        rm ~/.dotfiles-installed
+# Direnv integration
+use std/config *
+
+$env.config.hooks.env_change.PWD = (
+    $env.config.hooks.env_change.PWD? | default []
+)
+
+$env.config.hooks.env_change.PWD ++= [{||
+    if (which direnv | is-empty) {
+        return
     }
 
-    sudo nix flake update --flake /etc/nixos
-    sudo nixos-rebuild switch --flake $"/etc/nixos#(hostname)"
-}
+    direnv export json
+    | from json
+    | default {}
+    | load-env
 
-def nus [--dotfiles] {
-    if $dotfiles {
-        rm ~/.dotfiles-installed
-    }
-
-    nix flake update --flake ~/.config/nixos/
-    nh os switch ~/.config/nixos/
-}
+    $env.PATH = do (env-conversions).path.from_string $env.PATH
+}]
 
 # Alt+S toggle sudo
 $env.config.keybindings ++= [
