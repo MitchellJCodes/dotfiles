@@ -4,7 +4,8 @@ enable_sounds = false
 
 [bar.default]
 background_opacity = 0.59999998658895493
-end = [ "tray", "notifications", "volume", "brightness", "battery", "control-center" ]
+capsule_group = []
+end = [ "tray", "cat_2", "notifications", "volume", "brightness", "battery", "control-center" ]
 margin_edge = 0
 margin_ends = 0
 radius = 20
@@ -36,7 +37,7 @@ border_width = 1.0
 colorize_icons = false
 launcher_position = "start"
 margin_edge = 10
-pinned = [ "librewolf", "footclient", "io.github.kolunmi.Bazaar", "startcenter", "dev.noctalia.luciole", "steam" ]
+pinned = [ "librewolf", "com.mitchellh.ghostty", "io.github.kolunmi.Bazaar", "startcenter", "dev.noctalia.luciole", "steam" ]
 radius = 20
 
 [idle]
@@ -381,7 +382,7 @@ panel_placement = "floating"
 panel_position = "center"
 
 [plugins]
-enabled = [ "prponkshe/umbriel-displays", "nzlov/daily-wallpaper" ]
+enabled = [ "prponkshe/umbriel-displays", "nzlov/daily-wallpaper", "dotnetrob/cat" ]
 
 [shell]
 app_icon_color = "primary"
@@ -461,7 +462,7 @@ post_hook = "pkill -SIGUSR1 nvim"
 builtin = "Noctalia"
 community_palette = "ADW"
 custom_palette = "11-0-night-mc"
-mode = "dark"
+mode = "auto"
 source = "wallpaper"
 wallpaper_scheme = "m3-content"
 
@@ -490,6 +491,7 @@ wallpaper_scheme = "m3-content"
         "wezterm"
     ]
     community_ids = [
+        "chromium-based",
         "pywalfox",
         "zen-browser",
         "lazyvim",
@@ -502,11 +504,12 @@ wallpaper_scheme = "m3-content"
         "fastfetch",
         "obs",
         "thunderbird",
-        "zellij",
         "papirus-icons",
         "bat",
+        "lazygit",
         "starship",
-        "yazi"
+        "yazi",
+        "zellij"
     ]
 
 [wallpaper]
@@ -516,22 +519,22 @@ directory_light = "/home/mitch/.config/wallpapers/Light"
 transition_on_startup = true
 
     [wallpaper.default]
-    path = "/home/mitch/.config/wallpapers/Dark/daily-wallpaper/bing-en-us-2026-11-25.jpg"
+    path = "/home/mitch/.config/wallpapers/Light/daily-wallpaper/bing-en-us-2026-12-03.jpg"
 
     [wallpaper.last]
-    path = "/home/mitch/.config/wallpapers/Dark/daily-wallpaper/bing-en-us-2026-11-25.jpg"
+    path = "/home/mitch/.config/wallpapers/Light/daily-wallpaper/bing-en-us-2026-12-03.jpg"
 
     [wallpaper.monitors.HDMI-A-1]
-    path = "/home/mitch/.config/wallpapers/Dark/daily-wallpaper/bing-en-us-2026-11-25.jpg"
+    path = "/home/mitch/.config/wallpapers/Light/daily-wallpaper/bing-en-us-2026-12-03.jpg"
 
     [wallpaper.monitors.WL-1]
     path = "/home/mitch/.config/wallpapers/daily-wallpaper/bing-en-us-2026-11-22.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/mitch/.config/wallpapers/daily-wallpaper/bing-en-us-2026-11-12.jpg"
+    path = "/home/mitch/.config/wallpapers/Light/daily-wallpaper/bing-en-us-2026-12-03.jpg"
 
     [wallpaper.monitors.eDP-2]
-    path = "/home/mitch/.config/wallpapers/Dark/daily-wallpaper/bing-en-us-2026-11-25.jpg"
+    path = "/home/mitch/.config/wallpapers/Light/daily-wallpaper/bing-en-us-2026-12-03.jpg"
 
     [wallpaper.monitors.winit]
     path = "/home/mitch/.config/wallpapers/daily-wallpaper/bing-en-us-2026-11-13.jpg"
@@ -544,10 +547,20 @@ unit = "imperial"
 colorize_icons = false
 
 [widget.battery]
+color = "secondary"
 display_mode = "graphic"
 enabled = true
 hide_when_full = true
-show_label = true
+icon_color = "secondary"
+show_label = false
+
+[widget.cat]
+type = "dotnetrob/cat:cat"
+
+[widget.cat_2]
+color = "secondary"
+icon_color = "secondary"
+type = "dotnetrob/cat:cat"
 
 [widget.control-center]
 enabled = true
